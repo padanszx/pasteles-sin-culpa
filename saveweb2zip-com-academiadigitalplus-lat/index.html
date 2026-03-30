@@ -1,0 +1,771 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasteles Sin Culpa - El Método de Estructura Húmeda</title>
+    <meta name="description" content="Aprende a hornear pasteles sin gluten, sin lácteos y sin azúcar que quedan húmedos y esponjosos con el Método de Estructura Húmeda.">
+
+    <!-- Performance Optimizations -->
+    <link rel="preconnect" href="https://i.imgur.com">
+    <link rel="dns-prefetch" href="https://i.imgur.com">
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://connect.facebook.net">
+    
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '862630653459891');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=862630653459891&ev=PageView&noscript=1"
+/></noscript>
+
+<script
+  src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+  data-utmify-prevent-xcod-sck
+  data-utmify-prevent-subids
+  async
+  defer
+></script>
+
+<script>
+  window.pixelId = "69cb014a7731e6f21e8fc280";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+  document.head.appendChild(a);
+</script>
+
+<!-- End Meta Pixel Code -->
+
+    <!-- External CSS & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- React & Libraries (UMD for static usage) -->
+    <script defer="" crossorigin="" src="js/react.production.min.js"></script>
+    <script defer="" crossorigin="" src="js/react-dom.production.min.js"></script>
+    <script defer="" src="js/prop-types.min.js"></script>
+    <script defer="" crossorigin="" src="js/Recharts.js"></script>
+    <script src="js/babel.min.js"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Poppins', 'sans-serif'],
+              serif: ['Merriweather', 'serif'],
+            },
+            colors: {
+              cream: '#FFFBF0',
+            }
+          }
+        }
+      }
+    </script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "recharts": "https://esm.sh/recharts@^3.5.1"
+  }
+}
+</script>
+</head>
+<body class="bg-cream text-gray-800 antialiased">
+    <div id="root"></div>
+
+    <!-- Application Script -->
+    <script type="text/babel" data-presets="react, typescript">
+        // Access globals provided by UMD scripts
+        const { useState, useRef, useEffect } = React;
+        
+        const RechartsLib = window.Recharts || window.recharts;
+        if (!RechartsLib) {
+            console.warn("Recharts library loading...");
+        }
+        const { PieChart, Pie, Cell, ResponsiveContainer, Tooltip: RechartsTooltip } = RechartsLib || { 
+            PieChart: () => null, Pie: () => null, Cell: () => null, ResponsiveContainer: () => <div />, Tooltip: () => null 
+        };
+
+        // --- TYPES ---
+        interface Testimonial {
+            id: number;
+            quote: string;
+            name: string;
+            detail: string;
+            image?: string;
+        }
+
+        interface Bonus {
+            id: number;
+            title: string;
+            description: string;
+            value: string;
+            image: string;
+            isPremium?: boolean;
+        }
+
+        interface FAQItem {
+            question: string;
+            answer: string[];
+        }
+
+        // --- COMPONENTS ---
+
+        const CTAButton = ({ text, subtext, fullWidth = false, onClick, icon = 'fa-arrow-right' }) => {
+            return (
+                <div className="flex flex-col items-center w-full">
+                <button
+                    onClick={onClick}
+                    className={`
+                    relative overflow-hidden group
+                    bg-gradient-to-b from-[#FF7F50] to-[#FF6347]
+                    text-white font-black text-xl md:text-2xl
+                    py-5 px-8 rounded-full
+                    shadow-[0_4px_14px_0_rgba(255,99,71,0.39)]
+                    hover:shadow-[0_6px_20px_rgba(255,99,71,0.23)]
+                    hover:scale-[1.02] active:scale-[0.98]
+                    transition-all duration-300
+                    ${fullWidth ? 'w-full' : 'w-auto'}
+                    `}
+                >
+                    <span className="relative z-10 flex items-center justify-center gap-3">
+                    {text}
+                    <i className={`fas ${icon} group-hover:translate-x-1 transition-transform`}></i>
+                    </span>
+                    <div className="absolute top-0 left-0 w-full h-full bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
+                </button>
+                {subtext && <p className="text-xs mt-3 text-gray-400 italic">{subtext}</p>}
+                </div>
+            );
+        };
+
+        const BonusCard = ({ bonus }) => {
+            if (bonus.isPremium) {
+                return (
+                <div className="bg-yellow-50 p-6 rounded-xl shadow-xl border-2 border-yellow-400 md:col-span-2 relative overflow-hidden transform hover:-translate-y-1 transition duration-300">
+                    <div className="absolute top-0 right-0 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-bl">
+                    PREMIUM
+                    </div>
+                    <div className="flex flex-col md:flex-row gap-6 items-center">
+                    <div className="w-full md:w-5/12 h-64 bg-white rounded flex items-center justify-center overflow-hidden relative shadow-inner p-4">
+                        <img
+                        src={bonus.image}
+                        alt={bonus.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-contain"
+                        />
+                    </div>
+                    <div className="flex-1 text-center md:text-left">
+                        <h4 className="font-black text-xl text-gray-800">⭐ {bonus.title}</h4>
+                        <p className="text-gray-700 mt-2">{bonus.description}</p>
+                        <p className="font-bold text-green-600 mt-2 md:text-right text-lg">
+                        Valor: {bonus.value}
+                        </p>
+                    </div>
+                    </div>
+                </div>
+                );
+            }
+
+            return (
+                <div className="bg-white p-6 rounded-xl shadow border border-gray-100 hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                <div className="h-64 bg-gray-100 rounded mb-4 flex items-center justify-center text-gray-400 text-sm overflow-hidden relative shadow-inner p-4">
+                    <img
+                    src={bonus.image}
+                    alt={bonus.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-contain"
+                    />
+                </div>
+                <h4 className="font-bold text-lg text-indigo-700">🎁 {bonus.title}</h4>
+                <p className="text-sm text-gray-600 mt-2">{bonus.description}</p>
+                <p className="font-bold text-green-600 mt-2 text-right">Valor: {bonus.value}</p>
+                </div>
+            );
+        };
+
+        const FAQAccordion = ({ item }) => {
+            const [isOpen, setIsOpen] = useState(false);
+
+            return (
+                <div className="group bg-gray-50 border border-gray-100 rounded-lg transition-all duration-300 hover:shadow-md">
+                <button
+                    onClick={() => setIsOpen(!isOpen)}
+                    className="flex justify-between items-center w-full p-4 text-left font-bold text-lg focus:outline-none"
+                >
+                    <span className="pr-4 text-gray-800">❓ {item.question}</span>
+                    <span className={`transition-transform duration-300 text-indigo-500 ${isOpen ? 'rotate-180' : ''}`}>
+                    <i className="fas fa-chevron-down"></i>
+                    </span>
+                </button>
+                <div
+                    className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                    isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                    }`}
+                >
+                    <div className="p-4 pt-0 text-gray-600 border-t border-gray-100/50">
+                    {item.answer.map((paragraph, idx) => (
+                        <p key={idx} className="mb-2 last:mb-0">
+                        {paragraph}
+                        </p>
+                    ))}
+                    </div>
+                </div>
+                </div>
+            );
+        };
+
+        // --- DATA ---
+        // Using i.imgur.com for direct CDN access (faster, no redirects)
+        const TESTIMONIALS = [
+            {
+                id: 1,
+                quote: "Pensé que otra vez iba a fallar… y fue el primer pastel que desapareció",
+                name: "Carolina M., 42 años | México",
+                detail: "Tengo intolerancia al gluten desde hace 6 años. He probado TODO. Hice una sola receta del Método de Estructura Húmeda™ y no solo quedó húmedo… mi esposo repitió sin saber que era sin gluten.",
+                image: "assets/2DUJ8WK.jpg"
+            },
+            {
+                id: 2,
+                quote: "Mi hijo es el juez más cruel… y esta vez pidió otro pedazo",
+                name: "Laura P., mamá de 2 | Argentina",
+                detail: "Cuando vi ‘pasteles sin culpa’ pensé: ‘seguro saben feo’. Pero lo compré por el precio. Hice el primer pastel un sábado. Mi hijo lo probó… no dijo nada… y volvió por más.",
+                image: "assets/GpAR7dk.png"
+            },
+            {
+                id: 3,
+                quote: "Lo hice en el primer intento (y eso nunca me había pasado)",
+                name: "Alejandro R., principiante | España",
+                detail: "No soy bueno horneando. Siempre algo sale mal. Por eso me sorprendió que el libro explicara el ‘por qué’ de cada paso. Seguí el orden tal cual… y fue la primera vez que un pastel sin gluten me quedó esponjoso.",
+                image: "assets/SMcelBC.png"
+            },
+            {
+                id: 4,
+                quote: "Dejé de sentir vergüenza de llevar postre",
+                name: "María E., celíaca | Chile",
+                detail: "Antes llevaba postres ‘por compromiso’. Sabía que nadie iba a comerlos. Ahora me preguntan la receta. Y cuando digo que es sin gluten, no me creen.",
+                image: "assets/Ddm0u2w.png"
+            }
+        ];
+
+        const BONUSES = [
+            { id: 1, title: "BONO #1 – Guía Inteligente de Harinas", description: "Para que no gastes de más ni vuelvas a equivocarte.", value: "$19", image: "assets/MTq8Fvd.png" },
+            { id: 2, title: "BONO #2 – Guía de Endulzantes", description: "Endulza sin picos, sin culpa y sin arruinar la textura.", value: "$15", image: "assets/Xrgucaf.png" },
+            { id: 3, title: "BONO #3 – Pasteles para Niños", description: "Recetas que los niños AMAN… sin notar la diferencia.", value: "$25", image: "assets/NZkEkL1.png" },
+            { id: 4, title: "BONO #4 – Checklist del Horno", description: "Nunca más pasteles crudos o quemados.", value: "$10", image: "assets/KVCS5xC.png" },
+            { id: 5, title: "BONO #5 – Planificador Semanal", description: "Organiza horneadas y compras sin estrés.", value: "$10", image: "assets/gJsE26u.png" },
+            { id: 6, title: "BONO #6 – Delicias en 15 Minutos", description: "Para esos antojos urgentes.", value: "$19", image: "assets/7O4A1Cy - imgur.jpg" },
+            { id: 7, title: "BONO PREMIUM – Postres en Vaso", description: "Para cuando quieres algo dulce, rápido y controlado sin sabotear tu cuerpo.", value: "$29", image: "assets/tDzOXHm.png", isPremium: true },
+        ];
+
+        const FAQS = [
+            { question: "“¿Esto es solo otro recetario más?”", answer: ["No.", "Un recetario te dice qué mezclar.", "Pasteles Sin Culpa te enseña por qué se mezcla así para que la humedad se mantenga, incluso sin gluten."] },
+            { question: "“¿Y si ya probé muchas recetas sin gluten y fallaron?”", answer: ["Eso es exactamente para quien fue creado este método.", "La mayoría de las recetas fallan porque copian la lógica de la repostería tradicional.", "Aquí no reemplazamos ingredientes. Reestructuramos el pastel desde adentro."] },
+            { question: "“¿Necesito ingredientes raros o caros?”", answer: ["No. El método está diseñado para trabajar con ingredientes simples, de supermercado."] },
+            { question: "“¿Funciona si no soy buena horneando?”", answer: ["Sí. Especialmente si no lo eres.", "No necesitas intuición. Sigues un orden específico y el pastel deja de ser un misterio."] },
+            { question: "“¿Qué pasa si no me gusta?”", answer: ["No lo pagas.", "Tienes 7 días para probarlo. Si no es el mejor pastel sin gluten de tu vida, te devuelvo tus $5.95."] },
+        ];
+
+        const FAILURE_DATA = [
+            { name: 'Fracaso (Seco/Roto)', value: 93 },
+            { name: 'Éxito', value: 7 },
+        ];
+        const CHART_COLORS = ['#EF4444', '#10B981'];
+
+        // --- MAIN APP COMPONENT ---
+        const App = () => {
+            const pricingRef = useRef(null);
+
+            const scrollToPricing = () => {
+                pricingRef.current?.scrollIntoView({ behavior: 'smooth' });
+            };
+
+            const handleBuy = () => {
+                if (window.fbq) {
+                    window.fbq('track', 'InitiateCheckout');
+                }
+                window.location.href = "https://pay.hotmart.com/F102587444A?off=cd4wtexe&checkoutMode=10";
+            };
+
+            return (
+                <div className="min-h-screen font-sans">
+                
+                {/* Top Bar */}
+                <div className="bg-red-500 text-white text-center py-2 text-sm font-bold sticky top-0 z-50 shadow-md animate-pulse">
+                    ⚠️ Atención: Oferta por tiempo limitado
+                </div>
+
+                {/* Hero Section */}
+                <section className="max-w-4xl mx-auto px-6 pt-12 pb-8 text-center">
+                    <p className="text-gray-600 font-semibold uppercase tracking-widest text-xs md:text-sm mb-4">
+                    Para amantes de la repostería y padres preocupados
+                    </p>
+                    
+                    <h1 className="text-3xl md:text-5xl font-black text-gray-900 leading-tight mb-6 font-serif">
+                    El error invisible que arruina el <span className="text-red-600 underline decoration-4 decoration-yellow-400">93% de los pasteles</span> sin gluten
+                    <span className="block text-red-500 italic text-2xl md:text-4xl mt-3 font-light">
+                        (y no tiene nada que ver con la harina)
+                    </span>
+                    </h1>
+
+                    <div className="my-10 rounded-xl overflow-hidden shadow-2xl border-4 border-white transform rotate-1 hover:rotate-0 transition duration-500 max-w-2xl mx-auto aspect-video bg-gray-100">
+                    <video 
+                        src="assets/hero.mp4" 
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-cover"
+                    />
+                    </div>
+
+                    <div className="text-left md:text-lg space-y-4 max-w-2xl mx-auto">
+                    <p>Si alguna vez horneaste un pastel sin gluten, sin lácteos o sin azúcar y terminó seco, quebradizo o con sabor extraño…</p>
+                    <p className="font-bold text-xl text-red-600">👉 No es tu culpa.</p>
+                    <p>El problema no está en los ingredientes.</p>
+                    <p className="bg-yellow-100 p-2 inline-block font-semibold transform -rotate-1 rounded">
+                        Está en cómo se construye la humedad del pastel antes de entrar al horno.
+                    </p>
+                    <p>Y eso casi nadie te lo explica.</p>
+                    </div>
+                </section>
+
+                {/* The Problem / Data Vis */}
+                <section className="bg-white py-12 border-t border-b border-gray-100">
+                    <div className="max-w-2xl mx-auto px-6">
+                    <h2 className="text-3xl font-bold text-gray-800 mb-6 font-serif text-center">
+                        El gran engaño de la repostería “saludable”
+                    </h2>
+
+                     {/* Imagen del Pastel Fallido */}
+                    <div className="relative max-w-md mx-auto mt-6 mb-12 rounded-lg overflow-hidden shadow-xl bg-gray-100">
+                        <img 
+                            src="assets/teDx2Sx.png" 
+                            alt="Pastel sin gluten y sin lácteos fallido, hundido y seco" 
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-auto"
+                        />
+                        
+                        {/* Símbolo de Tacha (X) */}
+                        <div className="absolute inset-0 flex justify-center items-center">
+                            <svg className="w-1/2 h-1/2 text-red-600 opacity-50" fill="none" stroke="currentColor" strokeWidth="8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    {/* Recharts Visualization of the Problem */}
+                    <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-8">
+                        <div className="w-full h-64 md:w-1/2">
+                            <ResponsiveContainer width="100%" height="100%">
+                                <PieChart>
+                                <Pie
+                                    data={FAILURE_DATA}
+                                    cx="50%"
+                                    cy="50%"
+                                    innerRadius={60}
+                                    outerRadius={80}
+                                    fill="#8884d8"
+                                    paddingAngle={5}
+                                    dataKey="value"
+                                >
+                                    {FAILURE_DATA.map((entry, index) => (
+                                    <Cell key={`cell-${index}`} fill={CHART_COLORS[index % CHART_COLORS.length]} />
+                                    ))}
+                                </Pie>
+                                <RechartsTooltip />
+                                </PieChart>
+                            </ResponsiveContainer>
+                            <p className="text-center text-xs text-gray-500 mt-[-20px]">Tasa de fallo en recetas tradicionales sin gluten</p>
+                        </div>
+                        <div className="md:w-1/2">
+                            <p className="mb-4">Nos dijeron que todo se solucionaba con:</p>
+                            <ul className="list-disc pl-6 space-y-2 mb-6 text-red-700 font-medium">
+                                <li>Harinas especiales</li>
+                                <li>Sustitutos caros</li>
+                                <li>Recetas complicadas</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <p className="text-xl font-medium mb-4 text-center">
+                        Pero puedes usar la mejor harina del mundo y aun así terminar con un pastel que nadie quiere repetir.
+                    </p>
+                    
+                    <div className="bg-gray-100 p-6 rounded-lg text-center my-8 shadow-inner">
+                        <h3 className="text-2xl font-bold mb-2">¿Por qué?</h3>
+                        <p className="text-lg">
+                        Porque un pastel sin gluten <span className="text-red-600 font-bold underline decoration-red-400 decoration-4">NO funciona</span> como uno tradicional.
+                        </p>
+                    </div>
+                    </div>
+                </section>
+
+                {/* Authority / Solution */}
+                <section className="max-w-3xl mx-auto px-6 py-16">
+                    <div className="flex flex-col md:flex-row items-center gap-8 mb-10">
+                    <div className="w-40 h-40 rounded-full flex-shrink-0 border-4 border-white shadow-xl overflow-hidden relative">
+                        <img 
+                        src="assets/MpsQ8Mw.png"
+                        alt="Nata Hernández" 
+                        loading="lazy"
+                        decoding="async"
+                        width="160"
+                        height="160"
+                        className="w-full h-full object-cover"
+                        />
+                    </div>
+                    <div>
+                        <h2 className="text-3xl font-bold font-serif text-gray-800">El descubrimiento que lo cambió todo</h2>
+                        <p className="text-gray-600 italic text-lg mt-2">Soy Nata Hernández.</p>
+                    </div>
+                    </div>
+
+                    <div className="space-y-5 text-lg leading-relaxed">
+                    <p>Cuando mi hija nació con intolerancia al gluten, hornear dejó de ser un hobby.</p>
+                    <p className="font-bold">Se volvió una misión.</p>
+                    <div className="p-6 border-l-8 border-green-500 bg-green-50 rounded-r-lg shadow-sm">
+                        <p className="font-bold text-green-800">👉 No necesitas mejores ingredientes.</p>
+                        <p className="text-green-900 text-xl font-black uppercase tracking-wide mt-1">Necesitas una mejor estructura.</p>
+                    </div>
+                    
+                    <p className="mt-8 pt-4">Así nació lo que hoy llamo:</p>
+                    <h2 className="text-4xl md:text-5xl font-black text-center text-indigo-600 my-8 transform md:scale-105 transition-transform duration-500 hover:scale-110">
+                        El Método de Estructura Húmeda™
+                    </h2>
+                    
+                    <p>Un sistema simple que controla:</p>
+                    <ul className="grid grid-cols-1 gap-3 mb-6">
+                        {[
+                            { icon: 'fa-tint', text: 'Cómo se activa la humedad' },
+                            { icon: 'fa-sort-numeric-down', text: 'El orden químico de los ingredientes' },
+                            { icon: 'fa-thermometer-half', text: 'La retención de textura en el horno' }
+                        ].map((item, i) => (
+                            <li key={i} className="flex items-center bg-white p-3 rounded shadow-sm">
+                                <i className={`fas ${item.icon} text-blue-400 mr-3 text-xl w-8 text-center`}></i>
+                                <span>{item.text}</span>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <div className="bg-indigo-900 text-white p-8 rounded-xl shadow-2xl text-center relative overflow-hidden">
+                        <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-400 to-purple-500"></div>
+                        <p className="font-bold mb-6 uppercase tracking-widest text-sm text-indigo-200">El resultado:</p>
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-8 text-left mx-auto max-w-md text-lg font-bold">
+                        {['Pasteles húmedos', 'Esponjosos', 'Sin gluten', 'Sin lácteos', 'Sin azúcar refinada'].map((item) => (
+                            <li key={item} className="flex items-center">
+                                <i className="fas fa-check text-green-400 mr-2"></i> {item}
+                            </li>
+                        ))}
+                        </ul>
+                        <div className="mt-8 pt-6 border-t border-indigo-700/50">
+                        <p className="text-yellow-300 font-bold text-xl animate-pulse">
+                            Y lo mejor: 👉 funciona incluso en tu primer intento
+                        </p>
+                        </div>
+                    </div>
+                    
+                     {/* Added Video */}
+                    <div className="mt-10 rounded-xl overflow-hidden shadow-2xl border-4 border-white transform rotate-1 hover:rotate-0 transition duration-500 aspect-video bg-gray-100">
+                        <video 
+                            src="assets/FQk4Gz1.mp4" 
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            preload="metadata"
+                            className="w-full h-full object-cover"
+                        />
+                    </div>
+                    </div>
+                </section>
+
+                {/* Product Reveal */}
+                <section className="bg-white py-16 shadow-inner">
+                    <div className="max-w-4xl mx-auto px-6 text-center">
+                    <p className="text-gray-500 uppercase font-bold tracking-widest mb-2 text-sm">Esto NO es otro recetario</p>
+                    <p className="text-xl mb-8">Es un sistema paso a paso que puedes repetir una y otra vez.</p>
+                    
+                    <h2 className="text-4xl md:text-6xl font-black font-serif text-gray-900 mb-2">Por eso creé:</h2>
+                    <h1 className="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-orange-500 mb-10 pb-2 font-serif">
+                        “Pasteles Sin Culpa”
+                    </h1>
+
+                    <div className="mb-12 transform hover:scale-[1.02] transition duration-500 cursor-pointer" onClick={scrollToPricing}>
+                        <div className="mx-auto w-full max-w-md aspect-[4/3] bg-gray-100 rounded-lg flex items-center justify-center shadow-2xl relative overflow-hidden group">
+                            <img 
+                            src="assets/K1ovgt1.png" 
+                            alt="E-book Mockup" 
+                            loading="lazy"
+                            decoding="async"
+                            className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700"
+                            />
+                            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+                            <div className="bg-white/95 backdrop-blur-sm px-8 py-6 rounded-lg shadow-xl z-10 text-center border-b-4 border-pink-500">
+                                <span className="font-bold text-2xl text-gray-800 block">E-Book Completo</span>
+                                <span className="text-pink-500 font-bold">48 Recetas Maestras</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="text-left text-lg space-y-6 max-w-xl mx-auto bg-gray-50 p-6 rounded-xl border border-gray-100">
+                        <p>Un sistema paso a paso que te enseña cómo aplicar el <span className="font-bold text-indigo-600">Método de Estructura Húmeda™</span> en 48 recetas maestras:</p>
+                        <ul className="space-y-2 text-xl">
+                        {['Sin gluten', 'Sin lácteos', 'Sin azúcar refinada'].map(item => (
+                            <li key={item} className="flex items-center"><i className="fas fa-check-circle text-green-500 mr-3"></i>{item}</li>
+                        ))}
+                        </ul>
+                        <div className="p-4 bg-green-100 rounded-lg border border-green-300 text-center font-bold text-green-900 mt-4">
+                        👉 Funcionan incluso si nunca has horneado antes.
+                        </div>
+                    </div>
+                    
+                    {/* New Video added here, outside the gray box but in the white section */}
+                    <div className="mt-10 rounded-xl overflow-hidden shadow-2xl border-4 border-gray-100 max-w-2xl mx-auto aspect-video bg-gray-100">
+                        <video 
+                            src="assets/hNg0vi3.mp4" 
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            preload="metadata"
+                            className="w-full h-full object-cover"
+                        />
+                    </div>
+
+                    </div>
+                </section>
+
+                {/* Bonuses */}
+                <section className="max-w-5xl mx-auto px-6 py-12">
+                    <h2 className="text-3xl font-bold text-center mb-10 font-serif">Lo que recibes hoy</h2>
+
+                    {/* Main Product Card */}
+                    <div className="bg-white p-6 rounded-xl shadow-lg mb-12 border-l-8 border-pink-500 flex flex-col md:flex-row gap-8 items-center">
+                        <div className="w-32 md:w-48 flex-shrink-0">
+                            <img 
+                                src="assets/K1ovgt1.png" 
+                                alt="E-book Pasteles Sin Culpa" 
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full h-auto rounded-lg shadow-md" 
+                            />
+                        </div>
+                        <div className="flex-1 text-center md:text-left">
+                            <h3 className="text-2xl md:text-3xl font-bold text-gray-900">📘 E-book “Pasteles Sin Culpa”</h3>
+                            <p className="text-gray-600 mt-3 text-lg">48 recetas maestras basadas en el Método de Estructura Húmeda™</p>
+                            <p className="md:text-right mt-4 font-bold text-gray-400 text-lg">Valor real: <span className="line-through decoration-red-500">$27</span></p>
+                        </div>
+                    </div>
+
+                    <div className="text-center mb-8">
+                        <h3 className="inline-block text-2xl font-bold text-red-600 bg-red-50 px-6 py-3 rounded-full border border-red-100 shadow-sm animate-bounce">
+                            🎁 Y además, HOY recibes 7 bonos GRATIS
+                        </h3>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {BONUSES.map((bonus) => (
+                        <BonusCard key={bonus.id} bonus={bonus} />
+                    ))}
+                    </div>
+
+                    {/* Bonus Section Video */}
+                    <div className="mt-12 rounded-xl overflow-hidden shadow-2xl border-4 border-white transform -rotate-1 hover:rotate-0 transition duration-500 max-w-3xl mx-auto aspect-video bg-gray-100">
+                    <video 
+                        src="assets/AnkMD5c.mp4" 
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-cover"
+                    />
+                    </div>
+                </section>
+
+                {/* Pricing / Anchor */}
+                <section ref={pricingRef} className="bg-gray-900 text-white py-20 text-center relative overflow-hidden">
+                    <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+                    
+                    <div className="max-w-3xl mx-auto px-6 relative z-10">
+                    <p className="text-2xl text-gray-400 mb-4 font-medium">
+                        Valor total: <span className="line-through text-red-400 decoration-4">$154</span>
+                    </p>
+                    
+                    <div className="mb-6 transform scale-110">
+                        <h2 className="text-7xl md:text-9xl font-black text-yellow-400 leading-none drop-shadow-lg">
+                            <span className="text-4xl align-top text-yellow-200 mr-1">$</span>5.95
+                        </h2>
+                    </div>
+                    
+                    <p className="text-2xl font-bold mb-10 text-yellow-100">Hoy: SOLO $5.95</p>
+                    
+                    <div className="bg-gray-800/80 backdrop-blur p-8 rounded-xl mb-10 max-w-lg mx-auto border border-gray-700 shadow-2xl">
+                        <h3 className="font-bold text-yellow-400 text-xl mb-3"><i className="fas fa-info-circle mr-2"></i> ¿Por qué tan barato?</h3>
+                        <p className="text-gray-300 leading-relaxed">
+                        Porque quiero que pruebes el método. Quiero que vivas ese momento en el que alguien prueba tu pastel y pregunta:
+                        </p>
+                        <p className="italic text-xl mt-4 text-white font-serif">
+                        👉 “¿Seguro que esto es sin gluten?”
+                        </p>
+                    </div>
+
+                    <CTAButton 
+                        text="SÍ, QUIERO HORNEAR SIN MIEDO" 
+                        subtext="Oferta por tiempo limitado"
+                        onClick={handleBuy}
+                        fullWidth={false}
+                    />
+                    </div>
+                </section>
+
+                {/* Guarantee */}
+                <section className="max-w-4xl mx-auto px-6 py-16">
+                    <div className="bg-white border-4 border-dashed border-yellow-400 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-10 shadow-lg">
+                    <div className="w-40 h-40 flex-shrink-0 relative flex items-center justify-center">
+                        <div className="absolute inset-0 bg-yellow-100 rounded-full animate-ping opacity-25"></div>
+                        <img src="assets/RSCnLfe.png" alt="Garantía de Satisfacción" loading="lazy" decoding="async" className="w-full h-full object-contain relative z-10 drop-shadow-md" />
+                    </div>
+                    <div className="text-center md:text-left">
+                        <h3 className="text-3xl font-bold text-gray-900 mb-4 font-serif">Garantía total de 7 días</h3>
+                        <p className="mb-2 text-lg">Hornea un pastel.</p>
+                        <p className="mb-6 text-gray-600">Si no es el mejor pastel sin gluten que has probado en tu vida…</p>
+                        <ul className="font-bold text-gray-800 space-y-2 text-lg">
+                        <li className="flex items-center justify-center md:justify-start"><i className="fas fa-undo-alt text-blue-500 mr-3"></i> Te devuelvo tus $5.95</li>
+                        <li className="flex items-center justify-center md:justify-start"><i className="fas fa-gift text-blue-500 mr-3"></i> Te quedas con todo</li>
+                        </ul>
+                        <p className="mt-6 text-sm text-gray-400 uppercase tracking-widest font-bold">Sin preguntas. Sin riesgo.</p>
+                    </div>
+                    </div>
+                </section>
+
+                {/* Social Proof */}
+                <section className="bg-pink-50 py-20 relative">
+                    <div className="max-w-6xl mx-auto px-6 relative z-10">
+                    <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 font-serif text-gray-900">
+                        Más de 500 personas ya hornean sin miedo
+                    </h2>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        {TESTIMONIALS.map((t) => (
+                        <div key={t.id} className="bg-white p-8 rounded-xl shadow-lg relative transition hover:-translate-y-1 duration-300">
+                            <i className="fas fa-quote-left text-5xl text-pink-100 absolute top-6 left-6 -z-0"></i>
+                            <div className="relative z-10">
+                                <h4 className="font-bold text-xl mt-4 mb-3 text-gray-900">“{t.quote}”</h4>
+                                <p className="text-gray-600 text-sm mb-6 leading-relaxed">{t.detail}</p>
+                                <div className="flex items-center border-t border-gray-100 pt-4">
+                                    <div className="w-12 h-12 rounded-full mr-3 overflow-hidden border-2 border-gray-200">
+                                        {t.image ? (
+                                            <img src={t.image} alt={t.name} loading="lazy" decoding="async" width="48" height="48" className="w-full h-full object-cover" />
+                                        ) : (
+                                            <div className="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center text-gray-500">
+                                                <i className="fas fa-user"></i>
+                                            </div>
+                                        )}
+                                    </div>
+                                    <p className="text-sm font-bold text-gray-800">{t.name}</p>
+                                </div>
+                            </div>
+                        </div>
+                        ))}
+                    </div>
+                    </div>
+                </section>
+
+                {/* FAQ */}
+                <section className="bg-white py-16">
+                    <div className="max-w-3xl mx-auto px-6">
+                    <h2 className="text-3xl font-bold text-center mb-12 font-serif">Preguntas frecuentes <span className="text-gray-400 text-lg font-sans font-normal block mt-2">(léelas con honestidad)</span></h2>
+                    <div className="space-y-4">
+                        {FAQS.map((faq, index) => (
+                        <FAQAccordion key={index} item={faq} />
+                        ))}
+                    </div>
+                    </div>
+                </section>
+
+                {/* Final CTA */}
+                <section className="max-w-3xl mx-auto px-6 py-20 text-center">
+                    <h2 className="text-3xl font-bold font-serif mb-8 text-gray-800">Última pregunta (la más importante)</h2>
+                    
+                    {/* New Image added here */}
+                    <div className="mb-8 flex justify-center">
+                        <img src="assets/j543O29.png" alt="Pregunta importante" loading="lazy" decoding="async" className="rounded-lg shadow-md max-w-full h-auto" />
+                    </div>
+
+                    <div className="bg-indigo-50 p-8 md:p-10 rounded-2xl border border-indigo-100 mb-10 shadow-sm">
+                    <h3 className="text-2xl font-bold text-indigo-700 mb-6">❓ “¿Y si esta vez sí funciona?”</h3>
+                    <div className="text-left space-y-4 font-medium text-gray-700 text-lg max-w-md mx-auto">
+                        <p className="flex items-center"><i className="fas fa-check text-green-500 mr-3"></i> Imagina cortar el pastel y que no se desmorone.</p>
+                        <p className="flex items-center"><i className="fas fa-check text-green-500 mr-3"></i> Imagina ver a otros repetir sin preguntar qué tiene.</p>
+                        <p className="flex items-center"><i className="fas fa-check text-green-500 mr-3"></i> Imagina volver a disfrutar el postre sin culpa ni dolor.</p>
+                    </div>
+                    </div>
+
+                    <div className="animate-pulse mb-6">
+                    <p className="text-xl font-bold text-gray-900">👉 Haz clic ahora</p>
+                    </div>
+
+                    <h3 className="text-2xl font-bold text-gray-800 mb-2">Descarga “Pasteles Sin Culpa”</h3>
+                    <p className="text-gray-600 mb-6">Aplica el Método de Estructura Húmeda™ hoy mismo</p>
+                    
+                    <p className="text-6xl font-black text-green-600 mb-2 tracking-tighter">$5.95</p>
+                    <p className="text-sm text-gray-400 uppercase font-bold tracking-widest mb-8">Precio final hoy</p>
+
+                    <div className="max-w-md mx-auto">
+                        <CTAButton 
+                            text="QUIERO EL MÉTODO AHORA" 
+                            subtext="Acceso inmediato – Oferta por tiempo limitado"
+                            onClick={handleBuy}
+                            fullWidth={true}
+                            icon="fa-check-circle"
+                        />
+                    </div>
+
+                    <footer className="border-t pt-10 mt-16 text-xs text-gray-400 space-y-2">
+                    <p>Copyright © {new Date().getFullYear()} - Pasteles Sin Culpa. Todos los derechos reservados.</p>
+                    <p className="max-w-2xl mx-auto">Este sitio no es parte del sitio web de Facebook o Facebook Inc. Además, este sitio no está respaldado por Facebook de ninguna manera. FACEBOOK es una marca registrada de FACEBOOK, Inc.</p>
+                    </footer>
+                </section>
+
+                {/* Floating Sticky Button for Mobile */}
+                <div className="md:hidden fixed bottom-0 left-0 w-full p-4 bg-white/90 backdrop-blur border-t border-gray-200 z-50">
+                    <button 
+                        onClick={handleBuy}
+                        className="w-full bg-green-500 text-white font-bold py-3 rounded-lg shadow-lg active:scale-95 transition-transform"
+                    >
+                        Obtener Oferta - $5.95
+                    </button>
+                </div>
+
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+
+</body></html>
